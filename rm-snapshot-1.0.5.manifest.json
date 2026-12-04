@@ -1,0 +1,14 @@
+{
+  "file": "rm-snapshot-1.0.5.js",
+  "version": "1.0.5",
+  "status": "release candidate: loaded by the live funnel's unpublished draft and its test copy; the published live funnel still loads 1.0.4",
+  "copy_version": "2026-12-04 v3.2 (owner-approved by Gary Jensen, Dec 4, 2026)",
+  "needs": [
+    "rm-box 1.0.5 results: mode \"none\" and, unless the visitor chose Option A, mode \"essential\""
+  ],
+  "change": "From rm-snapshot 1.0.4 (2026-12-04), owner decision by Gary Jensen: (1) the 'Knowing my income can last as long as I do' priority paragraphs use the new lifetime-income wording (Social Security, pensions and annuities; designed to keep paying for life; remaining investments focus on growth, flexibility and legacy), keeping the couple survivor note and the partial-coverage sentence; (2) when booking is allowed, the invitation, specialist photos (Gary Jensen, Bruce Colwell), booking button and a new 'Have a specialist call me' button (data-rms=\"callme\", wired by the page) move into a separate 'What Comes Next?' section (id rms-next) with a gold accent line, below the priorities card; the page places the Review video in its slot (data-rms=\"vslot\"); (3) new invitation copy for CTA and CTA-0. When booking is not allowed the 'What Comes Next?' section is not shown. No change to branch selection, rounding rules, figures or engine values. Earlier: see rm-snapshot-1.0.4.manifest.json.",
+  "verified": "2026-12-04: rendered with rm-box 1.0.5 for a booking-eligible single household (with and without priorities) and a non-eligible household; text diff against 1.0.4 shows only the intended copy and section changes. Browser check on the funnel test copy pending.",
+  "integrity": "sha384-SZkA0p7ChkoCDhfjx8GM3QMQZ9wCyZS8h0GMaujdCbvdvhk9saZ074GnYx/VRvmt",
+  "sha256": "292a06f5a14325d90df6ddb8c9cee9b19cf2b2203d32f9ff008b8ffd2b58bee6",
+  "usage": "<script src=\"https://gary832.github.io/retirementum-calc/rm-snapshot-1.0.5.js\" integrity=\"sha384-SZkA0p7ChkoCDhfjx8GM3QMQZ9wCyZS8h0GMaujdCbvdvhk9saZ074GnYx/VRvmt\" crossorigin=\"anonymous\"></script>"
+}

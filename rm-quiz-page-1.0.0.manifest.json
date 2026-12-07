@@ -1,0 +1,8 @@
+{
+  "file": "rm-quiz-page-1.0.0.css",
+  "version": "1.0.0",
+  "status": "production candidate",
+  "change": "Build 17 styles minus prototype-only rules; fonts from rm-quiz-assets; calendar and privacy dialog styles.",
+  "integrity": "sha384-0wpLu+LjwVjM/cPfwnMolEFpUs73WUlo/ZNAGUxNzYKW1zp5f2WdzrvZY0scxfbs",
+  "sha256": "854906f2bf73e8d19b5faa3239343db3d7b0cd4c3d183b743b0c0fb03946c00a"
+}

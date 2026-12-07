@@ -1,0 +1,8 @@
+{
+  "file": "rm-privacy-choices-1.0.0.js",
+  "version": "1.0.0",
+  "status": "production candidate",
+  "change": "Opt-out privacy model of the live Snapshot (rm_privacy_v1, GPC honored) as a standalone file for the quiz page.",
+  "integrity": "sha384-COyGUAO6SCWEj4fwOiZjAqWtNM2bR+9DVPt1/WGaTOF+VkaC/br7xpdp/QFgCteP",
+  "sha256": "f45d6318b5a3c53ebc08a159e706e3397fd2e8136d79e794344139e3328ecec1"
+}

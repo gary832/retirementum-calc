@@ -1,0 +1,644 @@
+<!DOCTYPE html><html lang="en"><head><script id="rmq-report-capture">(function(){try{var h=location.hash||'';if(h.indexOf('#r=')===0){window.__rmqReport=h.slice(3);history.replaceState(null,'',location.pathname+location.search);}}catch(e){}})();</script><script id="perspective-sdk-queue-stub">window.perspective = window.perspective || {
+    _q: [],
+    on:              function () { this._q.push(['on'].concat([].slice.call(arguments))); },
+    pageView:        function () { this._q.push(['pageView'].concat([].slice.call(arguments))); },
+    click:           function () { this._q.push(['click'].concat([].slice.call(arguments))); },
+    formSubmit:      function () { this._q.push(['formSubmit'].concat([].slice.call(arguments))); },
+    submitForm:      function (form) { this._q.push(['submitForm', form]); return Promise.resolve(); },
+    answer:          function () { this._q.push(['answer'].concat([].slice.call(arguments))); },
+    cookiesAccepted: function () { this._q.push(['cookiesAccepted'].concat([].slice.call(arguments))); },
+    track:           function () { this._q.push(['track'].concat([].slice.call(arguments))); },
+    goToPage:        function () { this._q.push(['goToPage'].concat([].slice.call(arguments))); },
+    getAnswers:      function () { return {}; },
+    getPages:        function () { return []; },
+    getCurrentPage:  function () { return null; }
+};</script><script async="" src="https://data.perspective.co/core.js" data-consent="none" id="perspective-sdk-loader"></script><script id="perspective-metadata" type="application/json">{"funnelId":"6b1619ded02c0627232dba77","versionId":"6b1619ded02c0627232dba77","companyId":"6aeb939ecacb7b92dd9fad1f","draftId":"6b1619ded02c0627232dba7a","integrations":{"Perspective":{"apiUrl":"https://api.perspective.co"}},"fonts":{},"contractVersion":1}</script>
+<script id="rm-privacy-choices">(function(){
+  /* US-style privacy, same as the Retirement Snapshot (shared key on this domain): no banner. "Your Privacy Choices" or a GPC signal turns advertising measurement (Meta Pixel) off. */
+  var KEY = 'rm_privacy_v1';
+  var gpc = false; try { gpc = navigator.globalPrivacyControl === true; } catch (e) {}
+  function stored() { try { var s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && typeof s.ads === 'boolean') return s.ads; } catch (e) {} return null; }
+  var choice = stored();
+  var state = { necessary: true, functional: true, marketing: gpc ? false : (choice !== null ? choice : true) };
+  var L = { grant: {}, revoke: {} };
+  function on(type, cat, cb) { (L[type][cat] = L[type][cat] || []).push(cb); return function () { var a = L[type][cat]; if (a) { var i = a.indexOf(cb); if (i > -1) a.splice(i, 1); } }; }
+  function fire(type, cat) { (L[type][cat] || []).slice().forEach(function (cb) { try { cb(); } catch (e) {} }); }
+  function setCat(cat, val) { if (cat === 'necessary' || !(cat in state) || state[cat] === !!val) return; state[cat] = !!val; fire(val ? 'grant' : 'revoke', cat); }
+  var api = {
+    isAllowed: function (c) { return !!state[c]; },
+    onGrant: function (c, cb) { return on('grant', c, cb); },
+    onRevoke: function (c, cb) { return on('revoke', c, cb); },
+    grant: function (c) { if (c === 'marketing' && gpc) return; setCat(c, true); },
+    revoke: function (c) { setCat(c, false); },
+    getState: function () { return { necessary: state.necessary, functional: state.functional, marketing: state.marketing }; },
+    openPreferences: function () { if (window.rmOpenPrivacyChoices) window.rmOpenPrivacyChoices(); }
+  };
+  try { Object.defineProperty(window, '__perspectiveConsent', { configurable: false, enumerable: true, get: function () { return api; }, set: function () {} }); } catch (e) { window.__perspectiveConsent = api; }
+  window.__rmPrivacy = {
+    gpc: gpc,
+    ads: function () { return state.marketing; },
+    setAds: function (v) {
+      v = !!v && !gpc;
+      try { localStorage.setItem(KEY, JSON.stringify({ ads: v, t: new Date().toISOString() })); } catch (e) {}
+      if (v) { api.grant('marketing'); try { if (typeof window.fbq === 'function') window.fbq('consent', 'grant'); } catch (e) {} }
+      else { try { if (typeof window.fbq === 'function') window.fbq('consent', 'revoke'); } catch (e) {} api.revoke('marketing'); }
+    }
+  };
+  function ready() {
+    var dlg = document.getElementById('pc-dialog'), opener = null;
+    if (!dlg) return;
+    var tg = document.getElementById('pc-ads'), note = document.getElementById('pc-gpc'), stt = document.getElementById('pc-status');
+    function open() {
+      opener = document.activeElement;
+      tg.checked = state.marketing; tg.disabled = gpc; note.hidden = !gpc; stt.textContent = '';
+      if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+      tg.focus();
+    }
+    function close() { if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); }
+    dlg.addEventListener('close', function () { if (opener && opener.focus && document.contains(opener)) opener.focus(); });
+    window.rmOpenPrivacyChoices = open;
+    document.addEventListener('click', function (e) {
+      var t = e.target; if (!t || !t.closest) return;
+      if (t.closest('#pc-open')) { e.preventDefault(); open(); return; }
+      if (t === dlg || t.closest('#pc-close')) { close(); return; }
+      if (t.closest('#pc-policy')) { opener = null; close(); return; }
+      if (t.closest('#pc-save')) {
+        var v = gpc ? false : tg.checked;
+        window.__rmPrivacy.setAds(v); tg.checked = state.marketing;
+        stt.textContent = state.marketing ? 'Saved. Advertising measurement is on in this browser.' : 'Saved. Advertising measurement is off in this browser.';
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
+})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retirement Income Readiness Check | RetireMentum</title>
+<meta name="description" content="A short Retirement Income Readiness Check from RetireMentum by Annuityverse. See where your retirement income planning stands and what to explore next.">
+<meta name="theme-color" content="#0F2D52">
+<meta name="robots" content="noindex">
+<script id="perspective-consent-config" type="application/json">{"localization":{"locale":"en"},"ui":"default","categories":["necessary"],"services":[{"name":"Perspective","provider":"Perspective Software GmbH","category":"necessary","privacyUrl":"https://www.perspective.co/privacy","cookies":[{"name":"perspective_consent_v1_\u003cfunnelId>","lifetime":"365 days","type":"localStorage"},{"name":"perspective_user_id","lifetime":"Persistent","type":"localStorage"},{"name":"perspective_outbox_v1","lifetime":"Until delivered","type":"localStorage"},{"name":"perspective_campaign_session_\u003cfunnelId>","lifetime":"Session","type":"sessionStorage"},{"name":"perspective_visitor_properties_\u003csessionId>","lifetime":"Session","type":"sessionStorage"},{"name":"perspective_seen_non_homepage_\u003csessionId>","lifetime":"Session","type":"sessionStorage"}],"purpose":"Essential first-party storage required to run the funnel: remembers your cookie consent choice, counts unique visitors for billing, keeps your answers and session consistent across page reloads, and buffers tracking events when the network is unavailable.","dataTransfers":"None (processed within the EU)"}]}</script>
+<style>
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;font-display:swap;src:url(https://gary832.github.io/retirementum-calc/rm-quiz-assets/montserrat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:800;font-display:swap;src:url(https://gary832.github.io/retirementum-calc/rm-quiz-assets/montserrat-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;font-display:swap;src:url(https://gary832.github.io/retirementum-calc/rm-quiz-assets/open-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-style:normal;font-weight:600;font-display:swap;src:url(https://gary832.github.io/retirementum-calc/rm-quiz-assets/open-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-style:normal;font-weight:700;font-display:swap;src:url(https://gary832.github.io/retirementum-calc/rm-quiz-assets/open-sans-latin-700-normal.woff2) format('woff2')}
+
+  /* Snapshot design system (rm-snapshot 1.0.4): Montserrat headings, Open Sans body, navy #0F2D52, action blue #1A56C8,
+     cool grey-blue surfaces. Body text is 18px here (Snapshot 15px) because the quiz spec requires 18px minimum. */
+  :root { --navy:#0F2D52; --blue:#1A56C8; --ink:#22324A; --muted:#4A5668; --line:#DDE4EE; --line2:#C9D3E0; --tint:#EAF0F8; --bg:#F4F7FB; --track:#E6EBF2; --card:#FFFFFF; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.6 'Open Sans',Arial,sans-serif; }
+  header.brand { background:#fff; border-bottom:1px solid var(--line2); padding:10px 18px; }
+  header.brand .in { max-width:640px; margin:0 auto; display:flex; align-items:flex-end; gap:10px; }
+  header.brand img { display:block; height:44px; width:auto; }
+  header.brand span { font-size:14px; color:var(--muted); padding-bottom:4px; }
+  @media (min-width: 640px) { header.brand img { height:52px; } }
+  /* Results page: "What comes next?" card with the Meet Dave video (build 13). */
+  .card.whatnext { border-top:6px solid var(--blue); }
+  .path-link { color:var(--blue); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:2px; }
+  .path-link:hover { text-decoration-thickness:3px; }
+  .card.whatnext > h3[data-ov=heading] { font-size:24px; font-weight:800; margin-bottom:10px; }
+  .video { margin:4px 0 16px; }
+  .video-frame { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:var(--navy); }
+  .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video-btn { position:absolute; inset:0; width:100%; height:100%; border:0; padding:16px; cursor:pointer; color:#fff; text-align:left; display:flex; flex-direction:column; justify-content:flex-end; gap:2px;
+    font:inherit; background:radial-gradient(circle at 78% 22%, rgba(255,255,255,.14) 0 18%, transparent 19%), linear-gradient(135deg, #0F2D52 0%, #1A3F73 55%, #1A56C8 100%); }
+  .video-btn .play { position:absolute; left:50%; top:44%; transform:translate(-50%,-50%); width:68px; height:68px; border-radius:50%; background:#fff; box-shadow:0 6px 18px rgba(0,0,0,.25); }
+  .video-btn .play::after { content:''; position:absolute; left:27px; top:20px; border-left:22px solid var(--blue); border-top:14px solid transparent; border-bottom:14px solid transparent; }
+  .video-btn:hover .play { transform:translate(-50%,-50%) scale(1.06); }
+  .video-btn .vt { font-family:Montserrat,Arial,sans-serif; font-weight:800; font-size:22px; line-height:1.2; }
+  .video-btn .vl { font-size:18px; opacity:.92; }
+  .video-btn:focus-visible { outline:3px solid #FFD36A; outline-offset:-5px; }
+  .video .vcap { margin:10px 0 2px; }
+  .video .vdisc { margin:0; font-size:18px; font-style:italic; color:var(--muted); }
+  .cta-stack { margin-top:16px; }
+  .cta-stack .btn { width:100%; }
+  .cta-stack .btn + .muted + .btn, .cta-stack .btn.review { margin-top:12px; }
+  #app { max-width:640px; margin:0 auto; padding:22px 18px 120px; overflow-wrap:break-word; }
+  h1, h2, h3 { font-family:Montserrat,Arial,sans-serif; color:var(--navy); text-wrap:balance; }
+  h1 { font-weight:800; font-size:clamp(26px,6vw,34px); line-height:1.2; margin:6px 0 8px; }
+  h2 { font-weight:800; font-size:24px; line-height:1.3; margin:4px 0 16px; }
+  h3 { font-weight:700; font-size:19px; margin:0 0 6px; }
+  h2 strong, h1 strong { color:var(--blue); }
+  p { margin:0 0 12px; }
+  .muted { color:var(--muted); font-size:18px; }
+  .progress { margin:4px 0 18px; }
+  .bar { height:8px; background:var(--track); border-radius:4px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--blue); width:0; transition:width .25s; }
+  .progress .muted { margin-top:6px; }
+  /* Build 14: no visible question count; a cue line appears only for the last questions. Its height is reserved so nothing shifts. */
+  .progress .cue { min-height:1.5em; line-height:1.5; color:var(--blue); font-weight:600; }
+  .opts { display:flex; flex-direction:column; gap:10px; margin:0; padding:0; border:0; }
+  .opt { min-height:56px; width:100%; text-align:left; padding:14px 16px; font:inherit; color:var(--ink); background:var(--card); border:2px solid var(--line); border-radius:12px; cursor:pointer; }
+  .opt:hover { border-color:var(--line2); background:#FBFCFE; }
+  .opt[aria-checked="true"] { border-color:var(--blue); background:var(--tint); font-weight:600; color:var(--navy); }
+  .opt:focus-visible, .btn:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+  .btn.primary:focus-visible { outline-color:var(--navy); }
+  .scale { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+  .scale .opt { text-align:center; padding:0; min-height:52px; min-width:44px; font-family:Montserrat,Arial,sans-serif; font-weight:700; }
+  .scale .end { display:none; font-family:'Open Sans',Arial,sans-serif; font-weight:400; color:var(--muted); margin-left:10px; }
+  @media (max-width: 459px) {
+    .scale { grid-template-columns:1fr; gap:8px; }
+    .scale .opt { text-align:left; padding:0 16px; min-height:52px; }
+    .scale .end { display:inline; }
+    .scale-labels { display:none !important; }
+  }
+  .scale-labels { display:flex; justify-content:space-between; font-size:18px; color:var(--muted); margin-top:6px; }
+  select, input[type=text], input[type=email], input[type=tel] { width:100%; min-height:56px; font:inherit; padding:12px 14px; border:2px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); }
+  label.field { display:block; font-weight:700; color:var(--navy); margin:14px 0 6px; }
+  .nav { display:flex; gap:12px; margin-top:22px; align-items:center; }
+  .btn { min-height:52px; padding:12px 22px; font-family:Montserrat,Arial,sans-serif; font-size:18px; font-weight:700; border-radius:10px; cursor:pointer; border:2px solid var(--blue); background:#fff; color:var(--blue); }
+  .btn.primary { background:var(--blue); border-color:var(--blue); color:#fff; width:100%; font-size:18px; min-height:56px; }
+  .btn.dark { background:var(--blue); color:#fff; }
+  .btn.link { border:0; background:none; color:var(--blue); text-decoration:underline; padding:8px 0; min-height:48px; font-family:'Open Sans',Arial,sans-serif; font-weight:700; }
+  .btn[disabled] { opacity:.45; cursor:not-allowed; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin:0 0 14px; }
+  .card.profile { border-top:6px solid var(--navy); }
+  .card.profile h2 { font-size:clamp(24px,5.5vw,30px); margin-bottom:8px; }
+  .score { display:flex; align-items:baseline; gap:10px; }
+  .score b { font-family:Montserrat,Arial,sans-serif; font-weight:800; font-size:32px; color:var(--navy); }
+  .badge { display:inline-block; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--navy); background:var(--tint); border-radius:6px; padding:3px 8px; margin-bottom:8px; }
+  .pending { overflow-wrap:anywhere; color:#6B5B2E; background:#FFF6D9; border:1px dashed #C9A227; border-radius:4px; padding:0 4px; font-size:.92em; font-family:'Open Sans',Arial,sans-serif; font-weight:400; }
+  .err { color:#8A1C1C; font-size:18px; margin-top:8px; min-height:1em; }
+  .fine { font-size:18px; color:var(--muted); margin-top:16px; }
+  .hint { font-size:18px; color:var(--muted); margin:6px 0 0; }
+  .check { display:flex; gap:12px; align-items:flex-start; margin:16px 0 0; min-height:48px; cursor:pointer; font-size:18px; line-height:1.45; }
+  .check input { flex:0 0 auto; width:24px; height:24px; margin:2px 0 0; accent-color:var(--blue); cursor:pointer; }
+  .fine a, .legal a { color:var(--blue); text-decoration:underline; display:inline-block; min-height:24px; }
+  footer.legal { max-width:680px; margin:8px auto 32px; padding:0 20px; font-size:18px; color:var(--muted); }
+  footer.legal p { margin:0 0 10px; }
+  .areas td, .areas th { padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; font-size:18px; }
+  .areas th { color:var(--navy); }
+  .areas { width:100%; border-collapse:collapse; }
+  .path { display:flex; flex-wrap:wrap; gap:6px 8px; list-style:none; margin:0 0 14px; padding:0; font-size:18px; }
+  .path li { display:flex; align-items:center; gap:8px; color:var(--muted); }
+  .path li + li::before { content:'\2192'; color:var(--muted); }
+  .path li[aria-current] { color:var(--navy); font-weight:700; }
+  .path .done::after { content:' \2713'; color:var(--blue); font-weight:700; }
+  .ov-list { margin:8px 0 0; padding-left:22px; } .ov-list li { margin:6px 0; }
+  .prefilled { font-size:18px; color:var(--muted); margin:4px 0 0; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .ok { color:#8BD49A; } .bad { color:#F2A3A3; }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
+
+
+  .cal iframe { display:block; width:100%; min-height:880px; border:0; }
+  .card.cal { padding:6px; }
+  .legal .pc { background:none; border:0; padding:0; font:inherit; color:var(--blue); text-decoration:underline; text-underline-offset:3px; cursor:pointer; min-height:44px; }
+  #pc-dialog { width:calc(100% - 2.5rem); max-width:28rem; margin:auto; border:0; border-radius:16px; padding:0; background:#fff; color:var(--ink); box-shadow:0 20px 50px rgba(15,47,80,.25); }
+  #pc-dialog::backdrop { background:rgba(15,47,80,.45); }
+  #pc-dialog .in { padding:22px 22px 20px; }
+  #pc-dialog .hd { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  #pc-dialog h2 { font:800 22px/1.3 'Montserrat',Arial,sans-serif; color:var(--navy); margin:0; }
+  #pc-close { min-width:48px; min-height:48px; border:0; background:none; font-size:28px; line-height:1; color:var(--muted); cursor:pointer; margin:-10px -10px 0 0; }
+  #pc-dialog p { font-size:18px; }
+  #pc-status { font-weight:600; color:var(--navy); min-height:1em; }
+  #pc-dialog .acts { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; margin-top:14px; }
+  .send-err { border-left:6px solid #B42318; }
+
+</style>
+<meta property="og:title" content="Retirement Income Readiness Check | RetireMentum"><meta name="twitter:title" content="Retirement Income Readiness Check | RetireMentum"></head>
+<body>
+<main id="ps-el-e13505f28457">
+<section data-page-name="Readiness Check" data-page-role="home" id="ps-el-d00e850daaf1">
+<header class="brand"><div class="in"><img src="https://gary832.github.io/retirementum-calc/rm-quiz-assets/retirementum-logo-1.0.0.png" width="106" height="44" alt="RetireMentum"><span>by Annuityverse</span></div></header>
+<div id="app" tabindex="-1"><p class="muted" style="max-width:640px;margin:24px auto;padding:0 18px">Loading your Readiness Check…</p></div>
+<footer class="legal" id="legal" data-part="legal-footer"></footer>
+<div id="live" class="sr" aria-live="polite"></div>
+<dialog id="pc-dialog" aria-labelledby="pc-title" aria-describedby="pc-text"><div class="in">
+  <div class="hd"><h2 id="pc-title">Your Privacy Choices</h2><button type="button" id="pc-close" aria-label="Close"><span aria-hidden="true">×</span></button></div>
+  <p id="pc-text">We use the Meta Pixel to measure and improve our Facebook and Instagram ads. Under some state laws this may be considered targeted advertising or sharing of personal information. You can turn it off here. We never send Meta your answers, savings or other financial details.</p>
+  <label class="check" for="pc-ads"><input id="pc-ads" type="checkbox" role="switch" checked><span>Allow advertising measurement (Meta Pixel)</span></label>
+  <p id="pc-gpc" hidden>Opt-out preference signal honored.</p>
+  <p id="pc-status" role="status" aria-live="polite"></p>
+  <div class="acts"><button type="button" class="btn dark" id="pc-save">Save</button><a id="pc-policy" href="https://testdrive.retirementum.org/privacy" target="_blank" rel="noopener">Privacy Policy</a></div>
+</div></dialog>
+</section>
+</main>
+<script src="https://gary832.github.io/retirementum-calc/rm-quiz-1.2.1.js" integrity="sha384-f11X+ZGlO+ab7r9yUOuaBbqweZOpeVhc1J5D1W9mSC3VGxzMLyJVAWYu/DBrZIgm" crossorigin="anonymous"></script>
+<script src="https://gary832.github.io/retirementum-calc/rm-quiz-data-1.3.9-cp1.4.2.js" integrity="sha384-5Wd+Rlkju6iheUI9CZ2N3YSAqKfegb6K7FRI44ccfl7iJPgrGQMch9G/zUk06Jl2" crossorigin="anonymous"></script>
+<script id="rmq-app">
+const MANIFEST = null;
+const RMQD = window.RMQuizData || {};
+const SETTINGS_TEXT = RMQD.settings, COPY_TEXT = RMQD.copy;
+let S = null, C = null; try { S = JSON.parse(SETTINGS_TEXT); C = JSON.parse(COPY_TEXT); } catch (e) { S = null; C = null; }
+const E = S && C ? window.RMQuiz : null;
+const QS = S ? Object.fromEntries(S.questions.map(q => [q.id, q])) : {};
+const STATES = [["AL","Alabama"],["AK","Alaska"],["AZ","Arizona"],["AR","Arkansas"],["CA","California"],["CO","Colorado"],["CT","Connecticut"],["DE","Delaware"],["DC","District of Columbia"],["FL","Florida"],["GA","Georgia"],["HI","Hawaii"],["ID","Idaho"],["IL","Illinois"],["IN","Indiana"],["IA","Iowa"],["KS","Kansas"],["KY","Kentucky"],["LA","Louisiana"],["ME","Maine"],["MD","Maryland"],["MA","Massachusetts"],["MI","Michigan"],["MN","Minnesota"],["MS","Mississippi"],["MO","Missouri"],["MT","Montana"],["NE","Nebraska"],["NV","Nevada"],["NH","New Hampshire"],["NJ","New Jersey"],["NM","New Mexico"],["NY","New York"],["NC","North Carolina"],["ND","North Dakota"],["OH","Ohio"],["OK","Oklahoma"],["OR","Oregon"],["PA","Pennsylvania"],["RI","Rhode Island"],["SC","South Carolina"],["SD","South Dakota"],["TN","Tennessee"],["TX","Texas"],["UT","Utah"],["VT","Vermont"],["VA","Virginia"],["WA","Washington"],["WV","West Virginia"],["WI","Wisconsin"],["WY","Wyoming"]];
+const STORE_KEY = 'rm_quiz_v1', DAY = 864e5, CONSENT_VERSION = 'rm-quiz-consent-2026-11-29';
+const PAGE_VERSION = 'rmq-page 1.0.0', SNAPSHOT_URL = 'https://testdrive.retirementum.org/', REPORT_URL = 'https://testdrive.retirementum.org/readiness';
+const BOOKING_URL = 'https://api.leadconnectorhq.com/widget/bookings/retirementum-review';   // same Retirement Clarity Review calendar as the Snapshot (D-034)
+
+const st = { view: 'quiz', answers: {}, pos: 0, result: null, timings: [], shownAt: performance.now(), capture: null, consent: null, sid: null, video: null, returnView: null, utm: readUtm(), storage: 'unknown', completedAt: null, send: null, standalone: false, qcFired: false };
+
+// ---------- helpers ----------
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+function get(path) { return path.split('.').reduce((o, k) => (o && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined), C); }
+function ready(v) { return typeof v === 'string' && v !== '' && v !== '[[TBD]]'; }
+// Copy as HTML: approved text escaped; a missing slot shows a visible marker so Gate B can see what's pending.
+function t(path, vars) {
+  const v = get(path);
+  if (!ready(v)) return `<span class="pending">[copy pending: ${esc(path)}]</span>`;
+  return esc(v).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\{(\w+)\}/g, (m, k) => (vars && k in vars ? esc(vars[k]) : m));
+}
+function txt(path, fb) { const v = get(path); return ready(v) ? v.replace(/\*\*/g, '') : fb; }
+function promptFor(q) {
+  const ret = st.answers.A1 === 'retired', cpl = st.answers.A2 === 'couple', base = 'questions.' + q.id;
+  for (const [cond, key] of [[ret && cpl, 'prompt_retired_couple'], [ret, 'prompt_retired'], [cpl, 'prompt_couple']])
+    if (cond && ready(get(base + '.' + key))) return t(base + '.' + key);
+  return t(base + '.prompt');
+}
+function say(msg) { const l = document.getElementById('live'); l.textContent = ''; setTimeout(() => { l.textContent = msg; }, 30); }
+function readUtm() {
+  const p = new URLSearchParams(location.search), u = {};
+  for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']) if (p.get(k)) u[k] = p.get(k);
+  return u;
+}
+function store(op, val) {
+  try { if (op === 'get') return localStorage.getItem(STORE_KEY); if (op === 'set') localStorage.setItem(STORE_KEY, val); if (op === 'del') localStorage.removeItem(STORE_KEY); st.storage = 'available'; }
+  catch (e) { st.storage = 'blocked in this viewer'; return null; }
+}
+function fmtPhone(d) { return d ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : ''; }
+function newId() { const b = new Uint8Array(12); crypto.getRandomValues(b); return Array.from(b, x => x.toString(16).padStart(2, '0')).join(''); }
+
+// Remove answers to questions that are no longer shown (back-navigation can hide follow-ups).
+function prune() {
+  for (let i = 0; i < 5; i++) {
+    const shown = new Set(E.shownQuestions(st.answers, S)); let removed = false;
+    for (const k of Object.keys(st.answers)) if (!shown.has(k)) { delete st.answers[k]; removed = true; }
+    if (!removed) break;
+  }
+}
+function seq() { return E.shownQuestions(st.answers, S); }
+
+// ---------- quiz ----------
+// Front-loaded progress bar (owner request Dec 5, build 13): the bar moves in bigger steps early and smaller steps near the end,
+// which survey research links to fewer drop-offs than an even bar. The "Question n of total" label stays exact.
+// share done x = (n - 1) / total; bar = start + (100 - start) × (1 − (1 − x)^curve). curve 1 would be an even bar.
+const PROGRESS = { start: 4, curve: 1.6 };
+function progressPct(n, total) {
+  const x = Math.min(1, Math.max(0, (n - 1) / total));
+  return Math.round(PROGRESS.start + (100 - PROGRESS.start) * (1 - Math.pow(1 - x, PROGRESS.curve)));
+}
+// Meet Dave video (Vimeo). Click to play: nothing is requested until the visitor presses play.
+// Production: the hero Meet Dave film (Dave and Linda), hosted on Vimeo with dnt=1.
+const MEET_DAVE = { vimeoId: '1252580404' };
+function render() {
+  const app = document.getElementById('app');
+  if (st.view === 'quiz') app.innerHTML = quizView();
+  else if (st.view === 'results') app.innerHTML = resultsView();
+  else if (st.view === 'report') app.innerHTML = reportView();
+  else if (st.view === 'booking') app.innerHTML = bookingView();
+  bind();
+  renderFooter();
+}
+function quizView() {
+  const order = seq(), id = order[st.pos], q = QS[id], n = st.pos + 1, total = order.length;
+  let h = '';
+  if (st.pos === 0) h += `<h1>${t('landing.headline')}</h1><p class="muted">${t('landing.subhead')}</p><p class="muted" data-part="privacy-note">${t('landing.privacy_note')}</p>`;
+  // Build 14: the exact count is read to screen readers only; sighted visitors see the bar, plus a cue near the end.
+  const left = total - n, cue = left === 0 ? t('ui.progress_last') : left <= 2 ? t('ui.progress_almost') : '';
+  h += `<div class="progress"><div class="bar" aria-hidden="true"><i style="width:${progressPct(n, total)}%"></i></div><p class="sr" data-progress="count">${t('ui.progress', { n, total })}</p><div class="muted cue" data-progress="cue">${cue}</div></div>`;
+  h += `<h2 id="qh" tabindex="-1">${promptFor(q)}</h2>`;
+  const helperKey = st.answers.A2 === 'couple' && ready(get(`questions.${id}.helper_couple`)) ? 'helper_couple' : 'helper';
+  if (ready(get(`questions.${id}.${helperKey}`))) h += `<p class="muted">${t(`questions.${id}.${helperKey}`)}</p>`;
+  const cur = st.answers[id];
+  if (q.kind === 'scale') {
+    h += `<p id="rhint" class="sr">${t('ui.radio_hint')}</p><div class="scale" role="radiogroup" aria-labelledby="qh" aria-describedby="rhint">`;
+    for (let v = q.min; v <= q.max; v++) {
+      const aria = v === q.min ? txt('ui.scale_low_aria', String(v)) : v === q.max ? txt('ui.scale_high_aria', String(v)) : String(v);
+      const end = v === q.min ? `<span class="end">${t(`questions.${id}.low_label`)}</span>` : v === q.max ? `<span class="end">${t(`questions.${id}.high_label`)}</span>` : '';
+      h += `<button class="opt" role="radio" aria-checked="${cur === v}" tabindex="${(cur === undefined ? v === q.min : cur === v) ? 0 : -1}" aria-label="${esc(aria)}" data-v="${v}">${v}${end}</button>`;
+    }
+    h += `</div><div class="scale-labels" aria-hidden="true"><span>${t(`questions.${id}.low_label`)}</span><span>${t(`questions.${id}.high_label`)}</span></div>`;
+  } else if (q.kind === 'state') {
+    h += `<label class="sr" for="state">${promptFor(q)}</label><select id="state"><option value="">${esc(txt('ui.state_placeholder', 'Choose your state'))}</option>`;
+    for (const [code, name] of STATES) h += `<option value="${code}" ${cur === code ? 'selected' : ''}>${esc(name)}</option>`;
+    h += `<option value="${S.routing.outsideUS}" ${cur === S.routing.outsideUS ? 'selected' : ''}>${esc(txt('questions.D2.outside_us_label', "I don't live in the US"))}</option></select>`;
+    h += `<div class="err" id="err" role="alert"></div>`;
+  } else {
+    h += `<p id="rhint" class="sr">${t('ui.radio_hint')}</p><div class="opts" role="radiogroup" aria-labelledby="qh" aria-describedby="rhint">`;
+    for (const [oi, o] of q.options.entries()) h += `<button class="opt" role="radio" aria-checked="${cur === o.id}" tabindex="${(cur === undefined ? oi === 0 : cur === o.id) ? 0 : -1}" data-v="${esc(o.id)}">${t(`questions.${id}.options.${o.id}`)}</button>`;
+    h += `</div>`;
+  }
+  h += `<div class="nav">`;
+  if (st.pos > 0) h += `<button class="btn" id="back">${esc(txt('ui.back', 'Back'))}</button>`;
+  if (q.kind === 'state') h += `<button class="btn dark" id="next">${esc(txt('ui.next', 'Next'))}</button>`;
+  h += `</div>`;
+  return h;
+}
+function answer(id, value) {
+  const now = performance.now();
+  st.timings.push({ step: id, ms: Math.round(now - st.shownAt) });
+  st.answers[id] = value;
+  prune();
+  const order = seq(), i = order.indexOf(id);
+  if (i === order.length - 1) return finish();
+  st.pos = i + 1; st.shownAt = performance.now();
+  render(); focusHeading();
+}
+function focusHeading() { const h = document.getElementById('qh') || document.querySelector('h1,h2'); if (h) { h.focus({ preventScroll: false }); say(h.textContent); } }
+function finish() {
+  const r = E.score(st.answers, S, { copy: C });
+  if (!r.ok) { document.getElementById('app').innerHTML = `<div class="card" role="alert"><h2>${esc(txt('ui.error_generic', 'Something went wrong. Please try again.'))}</h2><pre>${esc(JSON.stringify(r.errors))}</pre></div>`; return; }
+  st.result = r; st.completedAt = new Date().toISOString(); if (!st.sid) st.sid = newId();
+  st.view = 'results'; render(); window.scrollTo(0, 0); focusHeading();
+  quizCompleted();
+}
+
+// ---------- results (fixed 8-part order) ----------
+function findingBlock(f) {
+  if (f.kind === 'closer_look') return `<div class="card" data-part="finding" data-kind="closer_look" data-q="${f.question}"><div class="badge">${esc(txt('findings.closer_look_label', 'Worth a closer look'))}</div><h3>${t(`gaps.${f.question}.title`)}</h3><p>${t(`closer_look.${f.question}.body`)}</p></div>`;
+  const body = f.question === 'C4' && st.answers.C4 === 'not_sure_what' ? `gaps.C4.body_not_sure_what` : `gaps.${f.question}.body`;
+  return `<div class="card" data-part="finding" data-kind="gap" data-q="${f.question}"><h3>${t(`gaps.${f.question}.title`)}</h3><p data-body="${body}">${t(body)}</p><p class="muted">${t(`gaps.${f.question}.bridge`)}</p></div>`;
+}
+function ctaButton(key, cls) {
+  if (!key) return '';
+  if (key === 'link_snapshot') return `<button class="btn link" data-cta="${key}">${t('cta.link_snapshot')}</button>`;
+  const micro = key === 'cta_snapshot' ? `<p class="muted" style="text-align:center;margin-top:6px">${t('cta.cta_snapshot_micro')}</p>` : '';
+  return `<button class="btn ${cls}" data-cta="${key}">${t('cta.' + key)}</button>${micro}`;
+}
+// Snapshot-first visitors (Snapshot is the primary call to action) get the Snapshot overview (D-025).
+function snapshotFirst(routing) { return routing.primary === 'cta_snapshot'; }
+function snapshotOverview(routing) {
+  const steps = routing.segment === 'eligible' ? [1, 2, 3] : [1, 2];   // Alaska and Hawaii: no Review step
+  const li = n => n === 1 ? `<li class="done">${t('snapshot_overview.path_step_1')}<span class="sr"> ${t('snapshot_overview.path_done')}</span></li>`
+    : n === 2 ? `<li aria-current="step"><a href="#" class="path-link" data-cta="path_snapshot">${t('snapshot_overview.path_step_2')}</a><span class="sr"> ${t('snapshot_overview.path_current')}</span></li>`   // builds 15-16: a link to the Snapshot hand-off
+    : `<li><a href="#" class="path-link" data-cta="path_review">${t('snapshot_overview.path_step_3')}</a></li>`;   // build 17: links to booking (eligible visitors only)
+  return `<h3 data-ov="heading">${t('snapshot_overview.heading')}</h3>
+    <ol class="path" aria-label="${esc(txt('snapshot_overview.path_label', 'Your planning journey'))}" data-ov="path">${steps.map(li).join('')}</ol><p data-ov="lead">${t('snapshot_overview.lead')}</p>
+    <p data-ov="intro">${t('snapshot_overview.list_intro')}</p><ul class="ov-list" data-ov="list"><li>${t('snapshot_overview.item_1')}</li><li>${t('snapshot_overview.item_2')}</li><li>${t('snapshot_overview.item_3')}</li></ul>`;
+}
+// "What comes next?" (build 13): heading, path, Meet Dave video, Snapshot overview, then the Snapshot button and,
+// for eligible visitors only (booking allowed: not Alaska or Hawaii), the Review button.
+function videoBlock() {
+  const playing = st.video === 'playing';
+  let frame;
+  if (playing && MEET_DAVE.vimeoId) frame = `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(MEET_DAVE.vimeoId)}?autoplay=1&dnt=1&title=0&byline=0&portrait=0&badge=0&playsinline=1" title="${esc(txt('what_next.video_title', 'Meet Dave'))}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  else frame = `<button class="video-btn" id="davebtn" data-video="poster"><span class="sr">${t('what_next.video_play_label')}. </span><span class="play" aria-hidden="true"></span><span class="vt">${t('what_next.video_title')}</span><span class="vl">${t('what_next.video_length')}</span></button>`;
+  return `<div class="video" data-part="video"><div class="video-frame">${frame}</div><p class="vcap">${t('what_next.video_caption')}</p><p class="vdisc">${t('what_next.video_disclosure')}</p></div>`;
+}
+function whatNextCard(seg) {
+  const ov = snapshotOverview(seg)
+    .replace(`<h3 data-ov="heading">${t('snapshot_overview.heading')}</h3>`, `<h3 data-ov="heading">${t('what_next.heading')}</h3>`);
+  const [head, rest] = ov.split('</ol>');
+  const review = seg.booking ? `<button class="btn review" data-cta="cta_review">${t('cta.cta_review')}</button><p class="muted" style="text-align:center;margin-top:6px">${t('cta.cta_review_micro')}</p>` : '';
+  return `<div class="card whatnext" data-part="bridge" data-variant="snapshot">${head}</ol>${videoBlock()}${rest}<div class="cta-stack">${ctaButton('cta_snapshot', 'primary')}${review}</div></div>`;
+}
+function bookingView() {
+  let h = `<h1 id="qh" tabindex="-1">${t('cta.cta_review')}</h1><p class="muted">${t('cta.cta_review_micro')}</p>`;
+  h += `<div class="card cal" data-part="booking"><iframe src="${esc(BOOKING_URL)}" title="${esc(txt('cta.cta_review', 'Schedule'))}"></iframe></div>`;
+  h += `<div class="nav"><button class="btn" id="toresults">${t('ui.back_to_results')}</button></div>`;
+  return h;
+}
+function resultsView() {
+  const r = st.result, seg = r.routing, exit = seg.segment === 'exit';
+  let h = '';
+  h += `<div class="card profile" data-part="profile"><h2 id="qh" tabindex="-1">${t(`profiles.${r.profile}.headline`)}</h2><p>${t(`profiles.${r.profile}.description`)}</p></div>`;               // 1
+  h += `<div class="card" data-part="score"><div class="muted">${t('score.label')}</div><div class="score"><b>${r.readiness}</b><span class="muted">${t('ui.score_out_of')}</span></div><p class="fine">${t('score.disclaimer')}</p></div>`; // 2
+  if (r.strength) h += `<div class="card" data-part="strength" data-q="${r.strength}"><div class="badge">${esc(txt('findings.strength_heading', 'A strength'))}</div><p>${t(`strengths.${r.strength}.line`)}</p></div>`; // 3
+  if (r.findingsShown.length) { h += `<h3 data-part="findings-heading">${t('findings.gaps_heading')}</h3>`; for (const f of r.findingsShown) h += findingBlock(f); }               // 4
+  else if (r.stressTestMessage) h += `<div class="card" data-part="stress-test"><p>${t('findings.stress_test_message')}</p></div>`;
+  if (r.exposure.length) { h += `<h3 data-part="exposure-heading">${t('findings.exposure_heading')}</h3>`; for (const x of r.exposure) h += `<div class="card" data-part="exposure" data-code="${x}"><h3>${t(`exposure.${x}.title`)}</h3><p>${t(`exposure.${x}.body`)}</p></div>`; } // 5
+  if (snapshotFirst(seg)) h += whatNextCard(seg);   // 6-7 (D-025; build 13: "What comes next?" with the Meet Dave video, then the Snapshot and Review buttons)
+  else h += `<div class="card" data-part="bridge" data-variant="${exit ? 'exit' : 'standard'}"><h3>${t('bridge.where_to_begin_heading')}</h3><p>${t(exit ? 'bridge.where_to_begin_body_exit' : 'bridge.where_to_begin_body')}</p></div>`; // 6
+  if (exit) h += `<p data-part="exit-message">${t('cta.exit_message')}</p>`;
+  else if (snapshotFirst(seg)) h += `<div style="text-align:center;margin-top:10px">${ctaButton(seg.secondary, '')}</div>`; // 8
+  else { h += ctaButton(seg.primary, 'primary'); h += `<div style="text-align:center;margin-top:10px">${ctaButton(seg.secondary, seg.secondary === 'link_snapshot' ? '' : '')}</div>`; } // 7, 8
+  if (st.capture === 'open') h += captureForm();
+  h += `<p class="fine" data-part="fine-print">${t('fine_print')}</p>`;
+  h += `<div class="nav"><button class="btn link" id="restart">${esc(txt('ui.restart', 'Start over'))}</button></div>`;
+  return h;
+}
+function policyLine() {
+  const link = (k) => `<a href="${esc(txt(`legal.${k}_url`, '#'))}" target="_blank" rel="noopener">${t(`legal.${k}_label`)}</a>`;
+  return t('legal.policy_line').replace('{privacy_link}', link('privacy')).replace('{terms_link}', link('terms'));
+}
+function captureForm() {
+  return `<form class="card" id="cap" novalidate data-part="capture"><h3>${t('ui.capture_heading')}</h3>
+    <label class="field" for="fn">${t('ui.capture_first_name_label')}</label><input id="fn" name="first_name" data-ps-title="First name" type="text" autocomplete="given-name" required aria-required="true">
+    <label class="field" for="em">${t('ui.capture_email_label')}</label><input id="em" name="email" data-ps-title="Email" type="email" autocomplete="email" inputmode="email" required aria-required="true">
+    <label class="field" for="ph">${t('ui.capture_phone_label')}</label><input id="ph" name="phone" data-ps-title="Phone" type="tel" autocomplete="tel-national" inputmode="tel" required aria-required="true" aria-describedby="phhint">
+    <p class="hint" id="phhint">${t('ui.capture_phone_hint')}</p>
+    <p class="fine" data-part="no-box-line">${t('cta.cta_report_disclosure')}</p>
+    <label class="check" data-part="consent-sms-service"><input type="checkbox" id="c_sms"><span>${t('consent.sms_service')}</span></label>
+    <label class="check" data-part="consent-sms-marketing"><input type="checkbox" id="c_mkt"><span>${t('consent.sms_marketing')}</span></label>
+    <p class="fine" data-part="policy-line">${policyLine()}</p>
+    <div class="err" id="caperr" role="alert"></div>
+    <button class="btn primary" id="capbtn" type="submit" style="margin-top:14px">${t('cta.cta_report')}</button>
+    <p class="fine" data-part="sent-note">${t('consent.sent_note')}</p></form>`;
+}
+// US mobile number: 10 digits after removing formatting and an optional leading 1; area code and exchange cannot start with 0 or 1.
+function normalizePhone(v) {
+  let d = String(v || '').replace(/\D/g, '');
+  if (d.length === 11 && d[0] === '1') d = d.slice(1);
+  return /^[2-9]\d{2}[2-9]\d{6}$/.test(d) ? d : null;
+}
+function renderFooter() {
+  const f = document.getElementById('legal');
+  if (f) f.innerHTML = `<p>${t('legal.footer')}</p><p>${policyLine()}</p><p><button type="button" class="pc" id="pc-open" aria-haspopup="dialog" aria-controls="pc-dialog">Your Privacy Choices</button></p>`;
+}
+
+// ---------- full report ----------
+function reportView() {
+  const r = st.result, seg = r.routing.segment;
+  let h = `<h1 id="qh" tabindex="-1">${t('ui.report_heading')}</h1>`;
+  if (st.send === 'failed') h += `<div class="card send-err" role="alert" data-part="send-error"><p>${t('ui.capture_error')}</p></div>${captureForm()}`;
+  else h += `<p class="muted">${t('ui.capture_confirmation')}</p>`;
+  h += `<p>${t('report.intro')}</p>`;
+  const items = [...r.gaps.map(q => ({ q, kind: 'gap' })), ...r.closerLook.map(q => ({ q, kind: 'closer_look' }))];
+  for (const it of items) {
+    const gapBody = it.q === 'C4' && st.answers.C4 === 'not_sure_what' ? 'gaps.C4.body_not_sure_what' : `gaps.${it.q}.body`;
+    const body = it.kind === 'gap' ? gapBody : `closer_look.${it.q}.body`;
+    h += `<div class="card" data-part="report-item" data-kind="${it.kind}" data-q="${it.q}">${it.kind === 'closer_look' ? `<div class="badge">${esc(txt('findings.closer_look_label', 'Worth a closer look'))}</div>` : ''}<h3>${t(`gaps.${it.q}.title`)}</h3>
+      <p data-body="${body}">${t(body)}</p>
+      <p><b>${t('ui.ask_yourself_label')}</b> ${t(`report.per_gap.${it.q}.ask_yourself`)}</p><p><b>${t('ui.next_step_label')}</b> ${t(`report.per_gap.${it.q}.next_step`)}</p></div>`;
+  }
+  for (const x of r.exposure) h += `<div class="card" data-part="report-exposure" data-code="${x}"><div class="badge">${esc(txt('findings.closer_look_label', 'Worth a closer look'))}</div><h3>${t(`exposure.${x}.title`)}</h3><p>${t(`exposure.${x}.body`)}</p></div>`;
+  h += `<div class="card" data-part="areas"><h3>${t('ui.areas_heading')}</h3><table class="areas"><tbody>`;
+  for (const a of r.areas) h += `<tr><th scope="row">${t(`report.areas.${a.id}.name`)}</th><td>${a.applicable ? a.score + ' ' + t('ui.score_out_of') : t(`report.areas.${a.id}.not_applicable`)}</td></tr>`;
+  h += `</tbody></table></div>`;
+  if (r.strengths.length) { h += `<div class="card" data-part="report-strengths"><h3>${t('ui.strengths_heading')}</h3>`; for (const s of r.strengths) h += `<p>${t(`strengths.${s}.line`)}</p>`; h += `</div>`; }
+  if (seg !== 'exit') h += `<div class="card" data-part="snapshot-invite">${snapshotFirst(r.routing) ? snapshotOverview(r.routing) : `<p>${t('report.snapshot_invitation')}</p>`}${ctaButton('cta_snapshot', 'primary')}</div>`;
+  if (seg === 'eligible') h += `<div class="card" data-part="review-invite"><p>${t('report.review_invitation')}</p><button class="btn link" data-cta="cta_snapshot">${t('cta.cta_snapshot')}</button></div>`;
+  h += `<p class="fine">${t('fine_print')}</p><div class="nav">${st.standalone ? `<button class="btn link" id="restart">${esc(txt('ui.restart', 'Start over'))}</button>` : `<button class="btn" id="toresults">${t('ui.back_to_results')}</button>`}</div>`;
+  return h;
+}
+
+// ---------- Snapshot hand-off demo ----------
+function buildRecord(id) {
+  const r = st.result, now = Date.now();
+  return { v: 1, id, versions: r.versions, answers: st.answers,
+    result: { readiness: r.readiness, profile: r.profile, gaps: r.gaps, exposure: r.exposure, flags: r.flags, segment: r.routing.segment },
+    utm: { first: st.utm, last: st.utm }, created: now, expires: now + 30 * DAY };
+}
+function snapshotUrl(id, withUtm) {
+  const p = new URLSearchParams(id ? { qs: id } : {});
+  if (withUtm) for (const [k, v] of Object.entries(st.utm)) p.set(k, v);
+  const q = p.toString(); return SNAPSHOT_URL + (q ? '?' + q : '');
+}
+function handoff() {
+  let id = st.sid;
+  if (!st.standalone && st.result && Object.keys(st.answers).length) { id = st.sid || (st.sid = newId()); store('set', JSON.stringify(buildRecord(id))); }
+  location.href = snapshotUrl(id, true);
+}
+// ---------- events ----------
+function bind() {
+  const choose = b => { const id = seq()[st.pos], q = QS[id]; answer(id, q.kind === 'scale' ? Number(b.dataset.v) : b.dataset.v); };
+  document.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => choose(b)));
+  document.querySelectorAll('[role=radiogroup]').forEach(g => g.addEventListener('keydown', e => {
+    const opts = [...g.querySelectorAll('[role=radio]')], i = opts.indexOf(document.activeElement);
+    if (i < 0) return;
+    let j = null;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = (i + 1) % opts.length;
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') j = (i - 1 + opts.length) % opts.length;
+    else if (e.key === 'Home') j = 0;
+    else if (e.key === 'End') j = opts.length - 1;
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(opts[i]); return; }
+    if (j === null) return;
+    e.preventDefault();
+    opts.forEach((o, k) => { o.setAttribute('aria-checked', String(k === j)); o.tabIndex = k === j ? 0 : -1; });
+    opts[j].focus();
+  }));
+  const back = document.getElementById('back');
+  if (back) back.onclick = () => { st.pos = Math.max(0, st.pos - 1); st.shownAt = performance.now(); render(); focusHeading(); };
+  const next = document.getElementById('next');
+  if (next) next.onclick = () => { const v = document.getElementById('state').value; if (!v) { document.getElementById('err').textContent = txt('ui.error_required', 'Please choose an answer to continue.'); return; } answer('D2', v); };
+  document.querySelectorAll('[data-cta]').forEach(b => b.addEventListener('click', e => {
+    const k = b.dataset.cta;
+    if (b.tagName === 'A') e.preventDefault();
+    if (k === 'cta_snapshot' || k === 'link_snapshot' || k === 'path_snapshot') return handoff();
+    if (k === 'cta_review' || k === 'path_review') { st.returnView = st.view; st.view = 'booking'; render(); window.scrollTo(0, 0); focusHeading(); return; }
+    if (k === 'cta_report') { st.capture = 'open'; render(); const f = document.getElementById('fn'); if (f) f.focus(); }
+  }));
+  const cap = document.getElementById('cap');
+  if (cap) cap.onsubmit = e => {
+    e.preventDefault();
+    const fn = document.getElementById('fn').value.trim(), em = document.getElementById('em').value.trim(), err = document.getElementById('caperr');
+    if (!fn) { err.textContent = txt('ui.capture_name_required', 'Please enter your first name.'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { err.textContent = txt('ui.capture_email_invalid', 'Please enter a valid email address.'); return; }
+    const ph = normalizePhone(document.getElementById('ph').value);
+    if (!ph) { err.textContent = txt('ui.capture_phone_invalid', 'Enter a 10-digit US mobile number.'); document.getElementById('ph').focus(); return; }
+    st.consent = { version: CONSENT_VERSION, sms_service: document.getElementById('c_sms').checked, sms_marketing: document.getElementById('c_mkt').checked, at: new Date().toISOString() };
+    if (!st.sid) st.sid = newId();
+    document.getElementById('ph').value = ph;   // send the normalized 10-digit number
+    sendReport(cap);
+  };
+  const dv = document.getElementById('davebtn'); if (dv) dv.onclick = () => { st.video = 'playing'; render(); const f = document.querySelector('[data-part=video] iframe, [data-video=placeholder]'); if (f && f.tagName !== 'IFRAME') { f.tabIndex = -1; f.focus(); } };
+  const rs = document.getElementById('restart'); if (rs) rs.onclick = reset;
+  const tr = document.getElementById('toresults'); if (tr) tr.onclick = () => { st.view = st.view === 'booking' && st.returnView ? st.returnView : 'results'; st.returnView = null; render(); focusHeading(); };
+}
+function reset() { Object.assign(st, { view: 'quiz', answers: {}, pos: 0, result: null, timings: [], capture: null, consent: null, sid: null, video: null, returnView: null, shownAt: performance.now(), completedAt: null, send: null, standalone: false, qcFired: false }); render(); focusHeading(); }
+
+// ---------- production: report delivery ----------
+function hidden(f, name, title, value) {
+  const i = document.createElement('input'); i.type = 'hidden'; i.name = name; i.value = value == null ? '' : String(value);
+  i.setAttribute('data-ps-title', title); i.setAttribute('data-rmq-hidden', ''); f.appendChild(i);
+}
+function titled(list, kind) { return (list || []).map(q => q + ': ' + txt(`${kind}.${q}.title`, q)).join('; '); }
+function b64url(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function unb64url(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); }
+// Results only (no answers): profile, score, findings, areas and routing, enough to redraw the report.
+function reportToken() {
+  const r = st.result;
+  return b64url(JSON.stringify({ v: 1, id: st.sid, ver: [r.versions.engine, r.versions.questionSet, r.versions.scoringRules, r.versions.copyLibraryLoaded],
+    p: r.profile, s: r.readiness, g: r.gaps, c: r.closerLook, x: r.exposure, k: r.strengths,
+    a: r.areas.map(a => [a.id, a.applicable ? a.score : null]), rt: [r.routing.segment, r.routing.primary, r.routing.secondary, r.routing.booking ? 1 : 0],
+    c4: st.answers.C4 === 'not_sure_what' ? 1 : 0 }));
+}
+function readToken(tok) {
+  try {
+    const o = JSON.parse(unb64url(tok)), arr = x => Array.isArray(x) && x.every(v => typeof v === 'string' && /^[A-Za-z0-9_]{1,40}$/.test(v));
+    if (!o || o.v !== 1 || typeof o.p !== 'string' || !/^[a-z_]{1,40}$/.test(o.p) || typeof o.s !== 'number' || o.s < 0 || o.s > 100) return null;
+    if (!arr(o.g) || !arr(o.c) || !arr(o.x) || !arr(o.k) || !Array.isArray(o.a) || !Array.isArray(o.rt)) return null;
+    if (!get(`profiles.${o.p}.headline`)) return null;
+    const segs = S.routing.segments, seg = o.rt[0];
+    if (!Object.prototype.hasOwnProperty.call(segs, seg)) return null;
+    const areas = o.a.filter(a => Array.isArray(a) && typeof a[0] === 'string' && /^[a-z_]{1,40}$/.test(a[0])).map(a => ({ id: a[0], applicable: typeof a[1] === 'number', score: typeof a[1] === 'number' ? a[1] : null }));
+    return { id: typeof o.id === 'string' && /^[0-9a-f]{24}$/.test(o.id) ? o.id : null, c4: o.c4 === 1,
+      result: { profile: o.p, readiness: o.s, gaps: o.g, closerLook: o.c, exposure: o.x, strengths: o.k, areas,
+        routing: { segment: seg, primary: segs[seg].primary, secondary: segs[seg].secondary, booking: segs[seg].booking } } };
+  } catch (e) { return null; }
+}
+function sendReport(form) {
+  const r = st.result, a = st.answers, btn = document.getElementById('capbtn'), err = document.getElementById('caperr');
+  if (btn) { btn.disabled = true; btn.textContent = txt('ui.capture_submitting', 'Preparing your report…'); }
+  if (err) err.textContent = '';
+  form.querySelectorAll('input[data-rmq-hidden]').forEach(el => el.remove());
+  const rows = [
+    ['rmq_session_id', 'RMQ session id', st.sid], ['rmq_completed_at', 'RMQ completed at', st.completedAt],
+    ['rmq_versions', 'RMQ versions', JSON.stringify(Object.assign({}, r.versions, { page: PAGE_VERSION }))],
+    ['rmq_household', 'RMQ household', a.A2], ['rmq_retirement_timing', 'RMQ retirement timing', a.A1],
+    ['rmq_state', 'RMQ state', a.D2], ['rmq_savings_band', 'RMQ savings band', a.D1],
+    ['rmq_segment', 'RMQ segment', r.routing.segment], ['rmq_booking_eligible', 'RMQ booking eligible', r.routing.booking ? 'yes' : 'no'],
+    ['rmq_readiness_score', 'RMQ readiness score', r.readiness], ['rmq_confidence_score', 'RMQ confidence score', r.confidence],
+    ['rmq_profile', 'RMQ profile', r.profile], ['rmq_profile_headline', 'RMQ profile headline', txt(`profiles.${r.profile}.headline`, r.profile)],
+    ['rmq_gaps', 'RMQ gaps', titled(r.gaps, 'gaps')], ['rmq_closer_look', 'RMQ closer look', titled(r.closerLook, 'gaps')],
+    ['rmq_exposure', 'RMQ exposure', titled(r.exposure, 'exposure')],
+    ['rmq_strength', 'RMQ strength', r.strengths.map(q => q + ': ' + txt(`strengths.${q}.line`, q)).join('; ')],
+    ['rmq_flags', 'RMQ flags', r.flags.join(', ')],
+    ['rmq_snapshot_link', 'RMQ snapshot link', snapshotUrl(st.sid, false)],
+    ['rmq_report_link', 'RMQ report link', REPORT_URL + '#r=' + reportToken()],
+    ['rmq_consent_sms_service', 'RMQ consent sms service', st.consent.sms_service ? 'yes' : 'no'],
+    ['rmq_consent_sms_service_text', 'RMQ consent sms service text', txt('consent.sms_service', '')],
+    ['rmq_consent_sms_marketing', 'RMQ consent sms marketing', st.consent.sms_marketing ? 'yes' : 'no'],
+    ['rmq_consent_sms_marketing_text', 'RMQ consent sms marketing text', txt('consent.sms_marketing', '')],
+    ['rmq_consent_version', 'RMQ consent version', st.consent.version], ['rmq_consent_recorded_at', 'RMQ consent recorded at', st.consent.at],
+    ['rmq_consent_page_url', 'RMQ consent page url', location.origin + location.pathname],
+    ['rmq_utm_source', 'RMQ utm source', st.utm.utm_source], ['rmq_utm_medium', 'RMQ utm medium', st.utm.utm_medium],
+    ['rmq_utm_campaign', 'RMQ utm campaign', st.utm.utm_campaign], ['rmq_utm_content', 'RMQ utm content', st.utm.utm_content],
+    ['rmq_utm_term', 'RMQ utm term', st.utm.utm_term],
+    ['rmq_answers_json', 'RMQ answers json', 'rm-quiz-answers/1 ' + JSON.stringify(a)]
+  ];
+  for (const [n, title, v] of rows) hidden(form, n, title, v);
+  let settled = false;
+  const done = ok => {
+    if (settled) return; settled = true;
+    st.send = ok ? 'sent' : 'failed'; st.capture = ok ? 'done' : 'open';
+    st.view = 'report'; render(); window.scrollTo(0, 0); focusHeading();
+  };
+  const timer = setTimeout(() => done(false), 20000);
+  try {
+    const p = window.perspective && window.perspective.submitForm ? window.perspective.submitForm(form) : Promise.reject(new Error('no sdk'));
+    Promise.resolve(p).then(() => { clearTimeout(timer); done(true); }, () => { clearTimeout(timer); done(false); });
+  } catch (e) { clearTimeout(timer); done(false); }
+}
+
+// ---------- production: Meta Pixel (opt-out model shared with the Snapshot; never Lead) ----------
+const PIXEL_ID = '1853886582302095';
+let pixelLoaded = false;
+function adsAllowed() { try { return !!(window.__rmPrivacy && window.__rmPrivacy.ads()); } catch (e) { return false; } }
+function loadPixel() {
+  if (pixelLoaded || !adsAllowed()) return;
+  pixelLoaded = true;
+  !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+    if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+    s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+  window.fbq('init', PIXEL_ID);
+  window.fbq('track', 'PageView');
+}
+function quizCompleted() {
+  if (st.qcFired) return; st.qcFired = true;
+  try { if (adsAllowed()) { loadPixel(); window.fbq('trackCustom', 'QuizCompleted'); } } catch (e) { /* tracking never breaks the quiz */ }
+}
+
+// ---------- start ----------
+function boot() {
+  if (!E || typeof SETTINGS_TEXT !== 'string' || typeof COPY_TEXT !== 'string') {
+    document.getElementById('app').innerHTML = '<div class="card" role="alert"><h2>We could not load the Readiness Check.</h2><p>Please check your connection and refresh the page.</p></div>';
+    return;
+  }
+  store('get');
+  const tok = window.__rmqReport ? readToken(window.__rmqReport) : null;
+  if (tok) { st.standalone = true; st.sid = tok.id; st.result = tok.result; st.answers = tok.c4 ? { C4: 'not_sure_what' } : {}; st.send = 'sent'; st.view = 'report'; }
+  render();
+  loadPixel();
+  try { if (window.__perspectiveConsent) window.__perspectiveConsent.onGrant('marketing', loadPixel); } catch (e) { /* no consent api */ }
+}
+boot();
+
+</script>
+</body></html>

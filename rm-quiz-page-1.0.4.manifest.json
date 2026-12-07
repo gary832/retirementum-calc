@@ -1,0 +1,17 @@
+{
+  "version": "1.0.4",
+  "status": "production candidate",
+  "change": "Sends the lead straight to the GHL workflow \"RetireMentum - Readiness Check intake\" (flat JSON matching its mapping sample) and adds rmq_report_html, an email-safe copy of the full report for the Q0 email. Perspective still records the contact (best effort). Styles unchanged from 1.0.3.",
+  "files": {
+    "rm-quiz-page-1.0.4.js": {
+      "integrity": "sha384-2PtSdbgqtRTMLsNCCnDAEHL4BjVqPUdsOchTFcInzQSjFEH7L+6QG2ebEbrIvWsY",
+      "sha256": "7b4d679e107dda04f8059567cf8e41a3fa2038a2220a27670a5addd8f008b957",
+      "bytes": 42166
+    },
+    "rm-quiz-page-1.0.4.css": {
+      "integrity": "sha384-tCC58ixAxAvqXJgUOydKn66IEwFWGd1wEsWhLsp6mCH1qPqltdF+gvWnREVcLZcm",
+      "sha256": "7d7d23946bbc68a34f5ca60d1b7d35fb2f926a1403a463bba51875e4125700b0",
+      "bytes": 11318
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": "1.0.5",
+  "status": "production candidate",
+  "change": "rmq_versions is sent as plain text (GHL turned the JSON version into \"[object Object]\"). Otherwise the same as 1.0.4.",
+  "files": {
+    "rm-quiz-page-1.0.5.js": {
+      "integrity": "sha384-DmZPFWtoceAAKVVEvSWFYSgBK06L0X3lxa6JFALVg3Ablek9hsqHG2KYcOnFMXQX",
+      "sha256": "13a1e6a831f0cfb56aed1a51329871316a9d51f551f129b503b5b6133ef1188d",
+      "bytes": 42329
+    },
+    "rm-quiz-page-1.0.5.css": {
+      "integrity": "sha384-ZpQWrrlcGZiyhFzDB7S4vzlEuBtShvRFYW/kR4eRjuR8JoBaS5w40Dn1s0pbrFjx",
+      "sha256": "2f961f470df6a3e8ebb1e0ad575cb2bf3420cd319fbd3620e835319d97b590a2",
+      "bytes": 11318
+    }
+  }
+}

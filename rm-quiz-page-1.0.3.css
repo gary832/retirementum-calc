@@ -1,0 +1,121 @@
+/*! RetireMentum Readiness Check page styles rmq-page 1.0.3 */
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;font-display:swap;src:url(https://gary832.github.io/retirementum-calc/rm-quiz-assets/montserrat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:800;font-display:swap;src:url(https://gary832.github.io/retirementum-calc/rm-quiz-assets/montserrat-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;font-display:swap;src:url(https://gary832.github.io/retirementum-calc/rm-quiz-assets/open-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-style:normal;font-weight:600;font-display:swap;src:url(https://gary832.github.io/retirementum-calc/rm-quiz-assets/open-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-style:normal;font-weight:700;font-display:swap;src:url(https://gary832.github.io/retirementum-calc/rm-quiz-assets/open-sans-latin-700-normal.woff2) format('woff2')}
+
+  /* Snapshot design system (rm-snapshot 1.0.4): Montserrat headings, Open Sans body, navy #0F2D52, action blue #1A56C8,
+     cool grey-blue surfaces. Body text is 18px here (Snapshot 15px) because the quiz spec requires 18px minimum. */
+  :root { --navy:#0F2D52; --blue:#1A56C8; --ink:#22324A; --muted:#4A5668; --line:#DDE4EE; --line2:#C9D3E0; --tint:#EAF0F8; --bg:#F4F7FB; --track:#E6EBF2; --card:#FFFFFF; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:18px/1.6 'Open Sans',Arial,sans-serif; }
+  header.brand { background:#fff; border-bottom:1px solid var(--line2); padding:10px 18px; }
+  header.brand .in { max-width:640px; margin:0 auto; display:flex; align-items:flex-end; gap:10px; }
+  header.brand img { display:block; height:44px; width:auto; }
+  header.brand span { font-size:14px; color:var(--muted); padding-bottom:4px; }
+  @media (min-width: 640px) { header.brand img { height:52px; } }
+  /* Results page: "What comes next?" card with the Meet Dave video (build 13). */
+  .card.whatnext { border-top:6px solid var(--blue); }
+  .path-link { color:var(--blue); text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:2px; }
+  .path-link:hover { text-decoration-thickness:3px; }
+  .card.whatnext > h3[data-ov=heading] { font-size:24px; font-weight:800; margin-bottom:10px; }
+  .video { margin:4px 0 16px; }
+  .video-frame { position:relative; width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; background:var(--navy); }
+  .video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .video-btn { position:absolute; inset:0; width:100%; height:100%; border:0; padding:16px; cursor:pointer; color:#fff; text-align:left; display:flex; flex-direction:column; justify-content:flex-end; gap:2px;
+    font:inherit; background:radial-gradient(circle at 78% 22%, rgba(255,255,255,.14) 0 18%, transparent 19%), linear-gradient(135deg, #0F2D52 0%, #1A3F73 55%, #1A56C8 100%); }
+  .video-btn .play { position:absolute; left:50%; top:44%; transform:translate(-50%,-50%); width:68px; height:68px; border-radius:50%; background:#fff; box-shadow:0 6px 18px rgba(0,0,0,.25); }
+  .video-btn .play::after { content:''; position:absolute; left:27px; top:20px; border-left:22px solid var(--blue); border-top:14px solid transparent; border-bottom:14px solid transparent; }
+  .video-btn:hover .play { transform:translate(-50%,-50%) scale(1.06); }
+  .video-btn .vt { font-family:Montserrat,Arial,sans-serif; font-weight:800; font-size:22px; line-height:1.2; }
+  .video-btn .vl { font-size:18px; opacity:.92; }
+  .video-btn:focus-visible { outline:3px solid #FFD36A; outline-offset:-5px; }
+  .video .vcap { margin:10px 0 2px; }
+  .video .vdisc { margin:0; font-size:18px; font-style:italic; color:var(--muted); }
+  .cta-stack { margin-top:16px; }
+  .cta-stack .btn { width:100%; }
+  .cta-stack .btn + .muted + .btn, .cta-stack .btn.review { margin-top:12px; }
+  #app { max-width:640px; margin:0 auto; padding:22px 18px 120px; overflow-wrap:break-word; }
+  h1, h2, h3 { font-family:Montserrat,Arial,sans-serif; color:var(--navy); text-wrap:balance; }
+  h1 { font-weight:800; font-size:clamp(26px,6vw,34px); line-height:1.2; margin:6px 0 8px; }
+  h2 { font-weight:800; font-size:24px; line-height:1.3; margin:4px 0 16px; }
+  h3 { font-weight:700; font-size:19px; margin:0 0 6px; }
+  h2 strong, h1 strong { color:var(--blue); }
+  p { margin:0 0 12px; }
+  .muted { color:var(--muted); font-size:18px; }
+  .progress { margin:4px 0 18px; }
+  .bar { height:8px; background:var(--track); border-radius:4px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--blue); width:0; transition:width .25s; }
+  .progress .muted { margin-top:6px; }
+  /* Build 14: no visible question count; a cue line appears only for the last questions. Its height is reserved so nothing shifts. */
+  .progress .cue { min-height:1.5em; line-height:1.5; color:var(--blue); font-weight:600; }
+  .opts { display:flex; flex-direction:column; gap:10px; margin:0; padding:0; border:0; }
+  .opt { min-height:56px; width:100%; text-align:left; padding:14px 16px; font:inherit; color:var(--ink); background:var(--card); border:2px solid var(--line); border-radius:12px; cursor:pointer; }
+  .opt:hover { border-color:var(--line2); background:#FBFCFE; }
+  .opt[aria-checked="true"] { border-color:var(--blue); background:var(--tint); font-weight:600; color:var(--navy); }
+  .opt:focus-visible, .btn:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+  .btn.primary:focus-visible { outline-color:var(--navy); }
+  .scale { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+  .scale .opt { text-align:center; padding:0; min-height:52px; min-width:44px; font-family:Montserrat,Arial,sans-serif; font-weight:700; }
+  .scale .end { display:none; font-family:'Open Sans',Arial,sans-serif; font-weight:400; color:var(--muted); margin-left:10px; }
+  @media (max-width: 459px) {
+    .scale { grid-template-columns:1fr; gap:8px; }
+    .scale .opt { text-align:left; padding:0 16px; min-height:52px; }
+    .scale .end { display:inline; }
+    .scale-labels { display:none !important; }
+  }
+  .scale-labels { display:flex; justify-content:space-between; font-size:18px; color:var(--muted); margin-top:6px; }
+  select, input[type=text], input[type=email], input[type=tel] { width:100%; min-height:56px; font:inherit; padding:12px 14px; border:2px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); }
+  label.field { display:block; font-weight:700; color:var(--navy); margin:14px 0 6px; }
+  .nav { display:flex; gap:12px; margin-top:22px; align-items:center; }
+  .btn { min-height:52px; padding:12px 22px; font-family:Montserrat,Arial,sans-serif; font-size:18px; font-weight:700; border-radius:10px; cursor:pointer; border:2px solid var(--blue); background:#fff; color:var(--blue); }
+  .btn.primary { background:var(--blue); border-color:var(--blue); color:#fff; width:100%; font-size:18px; min-height:56px; }
+  .btn.dark { background:var(--blue); color:#fff; }
+  .btn.link { border:0; background:none; color:var(--blue); text-decoration:underline; padding:8px 0; min-height:48px; font-family:'Open Sans',Arial,sans-serif; font-weight:700; }
+  .btn[disabled] { opacity:.45; cursor:not-allowed; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin:0 0 14px; }
+  .card.profile { border-top:6px solid var(--navy); }
+  .card.profile h2 { font-size:clamp(24px,5.5vw,30px); margin-bottom:8px; }
+  .score { display:flex; align-items:baseline; gap:10px; }
+  .score b { font-family:Montserrat,Arial,sans-serif; font-weight:800; font-size:32px; color:var(--navy); }
+  .badge { display:inline-block; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--navy); background:var(--tint); border-radius:6px; padding:3px 8px; margin-bottom:8px; }
+  .pending { overflow-wrap:anywhere; color:#6B5B2E; background:#FFF6D9; border:1px dashed #C9A227; border-radius:4px; padding:0 4px; font-size:.92em; font-family:'Open Sans',Arial,sans-serif; font-weight:400; }
+  .err { color:#8A1C1C; font-size:18px; margin-top:8px; min-height:1em; }
+  .fine { font-size:18px; color:var(--muted); margin-top:16px; }
+  .hint { font-size:18px; color:var(--muted); margin:6px 0 0; }
+  .check { display:flex; gap:12px; align-items:flex-start; margin:16px 0 0; min-height:48px; cursor:pointer; font-size:18px; line-height:1.45; }
+  .check input { flex:0 0 auto; width:24px; height:24px; margin:2px 0 0; accent-color:var(--blue); cursor:pointer; }
+  .fine a, .legal a { color:var(--blue); text-decoration:underline; display:inline-block; min-height:24px; }
+  footer.legal { max-width:680px; margin:8px auto 32px; padding:0 20px; font-size:18px; color:var(--muted); }
+  footer.legal p { margin:0 0 10px; }
+  .areas td, .areas th { padding:8px 6px; border-bottom:1px solid var(--line); text-align:left; font-size:18px; }
+  .areas th { color:var(--navy); }
+  .areas { width:100%; border-collapse:collapse; }
+  .path { display:flex; flex-wrap:wrap; gap:6px 8px; list-style:none; margin:0 0 14px; padding:0; font-size:18px; }
+  .path li { display:flex; align-items:center; gap:8px; color:var(--muted); }
+  .path li + li::before { content:'\2192'; color:var(--muted); }
+  .path li[aria-current] { color:var(--navy); font-weight:700; }
+  .path .done::after { content:' \2713'; color:var(--blue); font-weight:700; }
+  .ov-list { margin:8px 0 0; padding-left:22px; } .ov-list li { margin:6px 0; }
+  .prefilled { font-size:18px; color:var(--muted); margin:4px 0 0; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .ok { color:#8BD49A; } .bad { color:#F2A3A3; }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; scroll-behavior:auto !important; } }
+
+
+  .cal iframe { display:block; width:100%; min-height:880px; border:0; }
+  .card.cal { padding:6px; }
+  .legal .pc { background:none; border:0; padding:0; font:inherit; color:var(--blue); text-decoration:underline; text-underline-offset:3px; cursor:pointer; min-height:44px; }
+  #pc-dialog { width:calc(100% - 2.5rem); max-width:28rem; margin:auto; border:0; border-radius:16px; padding:0; background:#fff; color:var(--ink); box-shadow:0 20px 50px rgba(15,47,80,.25); }
+  #pc-dialog::backdrop { background:rgba(15,47,80,.45); }
+  #pc-dialog .in { padding:22px 22px 20px; }
+  #pc-dialog .hd { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
+  #pc-dialog h2 { font:800 22px/1.3 'Montserrat',Arial,sans-serif; color:var(--navy); margin:0; }
+  #pc-close { min-width:48px; min-height:48px; border:0; background:none; font-size:28px; line-height:1; color:var(--muted); cursor:pointer; margin:-10px -10px 0 0; }
+  #pc-dialog p { font-size:18px; }
+  #pc-status { font-weight:600; color:var(--navy); min-height:1em; }
+  #pc-dialog .acts { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; margin-top:14px; }
+  .send-err { border-left:6px solid #B42318; }
+

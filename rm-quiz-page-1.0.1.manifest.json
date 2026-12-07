@@ -1,8 +1,8 @@
 {
-  "file": "rm-quiz-page-1.0.1.css",
+  "file": "rm-quiz-page-1.0.1.js",
   "version": "1.0.1",
-  "status": "production candidate",
-  "change": "Identical to 1.0.0 styles (versioned with the app).",
-  "integrity": "sha384-rrSvsZQ41OY5qzY15FLaDSVuWpn4B9OhXNTCgZEcjK/7g+bqI6RLApLaqbJeegvO",
-  "sha256": "d8ee37c8396acaeff1ed65daa0066bc76048c00700c9c9bd04d4f927ecd1f4e7"
+  "status": "superseded by 1.0.2 (do not use): first answer did nothing on the live Perspective page",
+  "change": "From 1.0.0: page-relative report link; test field.",
+  "integrity": "sha384-vXsTx45d4MMkJXIhKu0Xu7lICwetOb+VEH9V9VjBlY10uMXMNDSKjA8aOAUZTBrO",
+  "sha256": "634daed3b38dfc10458deecb350913dee6c2618068d4de81a67c7266bde9fcc2"
 }

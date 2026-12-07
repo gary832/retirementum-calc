@@ -23,6 +23,16 @@ The redesigned Snapshot loads `rm-snapshot-1.0.5.js` (the published funnel: 1.0.
 
 The v2 draft funnel loads the same four files in the same order, then `rm-select-0.2.2.js` and `rm-record-0.2.2.js`, each with its manifest's `integrity` value. The baseline funnel does not load them. Their contract, acceptance suite and test fixtures are on the `review/rm-select-0.2` branch (signed off at `d6b3760`).
 
+## Readiness Check (quiz) files
+
+| File | What it is |
+|---|---|
+| `rm-quiz-1.2.1.js` | Readiness Check scoring engine (`window.RMQuiz`), byte-identical to the Gate B baseline (build 17) |
+| `rm-quiz-data-1.3.9-cp1.4.2.js` | The approved settings 1.3.9 and copy cp-1.4.2 texts, unchanged, as strings (`window.RMQuizData`); its manifest records their SHA-256 values, matching build 17 |
+| `rm-quiz-assets/` | Self-hosted Montserrat and Open Sans (SIL Open Font License, @fontsource) and the RetireMentum logo used by the quiz page |
+
+The quiz page (testdrive.retirementum.org/readiness) loads `rm-quiz-1.2.1.js`, then `rm-quiz-data-1.3.9-cp1.4.2.js`, each with its manifest's `integrity` value. A wording or scoring change ships as a new data or engine file, never an edit.
+
 ## Superseded (do not use)
 
 | File | Why |

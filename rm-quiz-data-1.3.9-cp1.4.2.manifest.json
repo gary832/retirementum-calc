@@ -1,0 +1,9 @@
+{
+  "file": "rm-quiz-data-1.3.9-cp1.4.2.js",
+  "version": "settings 1.3.9 + copy cp-1.4.2",
+  "status": "production candidate (Gate B baseline, D-029)",
+  "change": "Approved settings and copy texts carried unchanged as strings. settingsSha256 4ccc2e6af90b366ab80299375aa93bb32fa92613543522f4c5b15f44799da140 (build 17 manifest sources.settings 4ccc2e6a…), copySha256 da2b9b3f9c21603c3747687d2499c86d166fe18d9010dfe967f4f56bffffac5c (build 17 manifest sources.copy da2b9b3f…).",
+  "integrity": "sha384-5Wd+Rlkju6iheUI9CZ2N3YSAqKfegb6K7FRI44ccfl7iJPgrGQMch9G/zUk06Jl2",
+  "sha256": "89ca6eb1ae4c663375d0dd25113dc3675bbdfcff5cb2bd89b1b5d82faa79c8ee",
+  "usage": "<script src=\"https://gary832.github.io/retirementum-calc/rm-quiz-data-1.3.9-cp1.4.2.js\" integrity=\"sha384-5Wd+Rlkju6iheUI9CZ2N3YSAqKfegb6K7FRI44ccfl7iJPgrGQMch9G/zUk06Jl2\" crossorigin=\"anonymous\"></script>"
+}

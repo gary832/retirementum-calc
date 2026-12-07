@@ -1,0 +1,10 @@
+{
+  "file": "rm-quiz-1.2.1.js",
+  "version": "1.2.1",
+  "status": "production candidate (Gate B baseline, D-029)",
+  "change": "Readiness Check scoring engine, byte-identical to build 17 src/rm-quiz-1.2.1.js (Gate B approved Dec 6, 2026). Sets window.RMQuiz.",
+  "verified": "Build 17 suites (Dec 6, 2026): 31/31 unit, 20,000-household invariants, 37/37 households. Build-17 engine sha256 (as embedded with surrounding newlines) c350e1ee…; file sha256 below.",
+  "integrity": "sha384-f11X+ZGlO+ab7r9yUOuaBbqweZOpeVhc1J5D1W9mSC3VGxzMLyJVAWYu/DBrZIgm",
+  "sha256": "5961a99b5de343eaf700ac5f2d774bdcac0389484029b4cda5c1169ead56a9d5",
+  "usage": "<script src=\"https://gary832.github.io/retirementum-calc/rm-quiz-1.2.1.js\" integrity=\"sha384-f11X+ZGlO+ab7r9yUOuaBbqweZOpeVhc1J5D1W9mSC3VGxzMLyJVAWYu/DBrZIgm\" crossorigin=\"anonymous\"></script>"
+}

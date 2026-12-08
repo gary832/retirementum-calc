@@ -1,0 +1,14 @@
+{
+  "file": "rm-snapshot-1.0.6.js",
+  "version": "1.0.6",
+  "status": "release candidate: loaded by the review build \"RetireMentum — Snapshot v-next: Review summary + booking clarity (review build, do not advertise)\"; the live funnel still loads 1.0.5",
+  "copy_version": "2026-12-08 v3.3 (owner decision by Gary Jensen, Dec 8, 2026)",
+  "needs": [
+    "rm-box 1.0.5 results: mode \"none\" and, unless the visitor chose Option A, mode \"essential\""
+  ],
+  "change": "From rm-snapshot 1.0.5 (2026-12-04), owner decision by Gary Jensen (Dec 8, 2026): (1) the visitor's priorities are echoed under the greeting ('You told us what matters most:' with the priority chips) when priorities were entered; the priorities card below is unchanged; (2) when booking is allowed, a 'Your next step' card follows 'Today's plan' with a short invitation, a booking button (data-rms=\"book-mid\", which tracks 'book_mid_click' and clicks the page's wired data-rms=\"book\" button) and an 'Or keep scrolling for your full results.' link; hidden in print; (3) in the lifetime-income card one line stays visible ('Hypothetical estimate, not a quote or an offer.') and the remaining layer disclosures and facts move behind 'Important details about this estimate', above 'How this estimate is calculated'; every details element still opens for print; (4) specialist credentials: 'Gary Jensen, MBA, CFP®' and 'Bruce Colwell, CEP®' in the team line and photo labels. No change to branch selection, rounding rules, figures or engine values.",
+  "verified": "2026-12-08: rendered with rm-box 1.0.5 for seven households (booking-eligible single with and without priorities, couple, Option A, under $250,000, Alaska, no gap). Display values and branch IDs are identical to 1.0.5 in every case; a visible-text diff shows only the four intended changes. Chrome at 390 px: no script errors; the mid-page button tracks book_mid_click and opens booking through the wired button; the details are closed on screen. Funnel browser check on the review build pending.",
+  "integrity": "sha384-0Vc/4kGBk3oJ2kFlzF9vLlNtMzOdROaZnZjnP6iAIuNyXgy2CF4rmrOeUpe1G/4x",
+  "sha256": "76aeeb33b6cd277c3f80d20f4ab6475e5965a226cd8638841eda90bd7c96fcab",
+  "usage": "<script src=\"https://gary832.github.io/retirementum-calc/rm-snapshot-1.0.6.js\" integrity=\"sha384-0Vc/4kGBk3oJ2kFlzF9vLlNtMzOdROaZnZjnP6iAIuNyXgy2CF4rmrOeUpe1G/4x\" crossorigin=\"anonymous\"></script>"
+}

@@ -1,0 +1,14 @@
+{
+  "file": "rm-snapshot-1.0.7.js",
+  "version": "1.0.7",
+  "status": "release candidate: loaded by the review build \"RetireMentum — Snapshot v-next: Review summary + booking clarity (review build, do not advertise)\"; the live funnel still loads 1.0.5. Pending ChatGPT review (HO-FUNNEL-003) and owner approval.",
+  "copy_version": "2026-12-08 v3.4 (owner decision by Gary Jensen, Dec 8, 2026)",
+  "needs": [
+    "rm-box 1.0.5 results: mode \"none\" and, unless the visitor chose Option A, mode \"essential\""
+  ],
+  "change": "From rm-snapshot 1.0.6 (2026-12-08), owner decision by Gary Jensen: the priority line under the greeting is one plain sentence with the visitor's answers in quotes, joined with 'and' ('You told us what matters most: “…”'); the priorities card is headed by the first priority and no longer repeats 'You told us what matters most' or the chips; the card's heading shows only when its priority paragraph shows. Includes every 1.0.6 change (priority line, 'Your next step' card after 'Today's plan', one visible lifetime-income disclosure line with the rest behind 'Important details about this estimate', Gary Jensen, MBA, CFP® and Bruce Colwell, CEP®). No change to branch selection, rounding rules, figures or engine values.",
+  "verified": "2026-12-08: rendered with rm-box 1.0.5 for seven households (booking-eligible single with two priorities and with none, couple, Option A, under $250,000, Alaska, no gap). Display values and branch IDs are identical to 1.0.5 in every case; the visible-text diff against 1.0.5 shows only the intended changes. Chrome at 390 px: no script errors; the 'Your next step' button tracks book_mid_click and opens booking through the wired button. Funnel browser check on the review build pending.",
+  "integrity": "sha384-mjxHHjcqvmpxrX0mpfXqu2cVMv2YnmHqGTrEdqOuwKqem9huD3XBkJAmV4OhkEVe",
+  "sha256": "6be661aaa9a80f2b5e994e7696663c013e9bc4ee5e3a09c3e42af85661bcf834",
+  "usage": "<script src=\"https://gary832.github.io/retirementum-calc/rm-snapshot-1.0.7.js\" integrity=\"sha384-mjxHHjcqvmpxrX0mpfXqu2cVMv2YnmHqGTrEdqOuwKqem9huD3XBkJAmV4OhkEVe\" crossorigin=\"anonymous\"></script>"
+}

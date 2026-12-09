@@ -32,6 +32,7 @@ The v2 draft funnel loads the same four files in the same order, then `rm-select
 | `rm-quiz-1.2.1.js` | Readiness Check scoring engine (`window.RMQuiz`), byte-identical to the Gate B baseline (build 17) |
 | `rm-quiz-data-1.3.9-cp1.4.2.js` | The approved settings 1.3.9 and copy cp-1.4.2 texts, unchanged, as strings (`window.RMQuizData`); its manifest records their SHA-256 values, matching build 17 |
 | `brand/` | RetireMentum favicon (the gold peak of the mountain-bars mark): 16, 32, 48, 180 (Apple touch) and 512 px PNGs and a multi-size .ico, for the quiz and the Snapshot |
+| `rm-quiz-page-1.0.6.js`, `.css` | Readiness Check page app: report-first results (profile and score free, full report after the form) and click tracking. Release candidate: the live page still loads 1.0.5 until the owner approves the switch |
 | `rm-quiz-assets/` | Self-hosted Montserrat and Open Sans (SIL Open Font License, @fontsource) and the RetireMentum logo used by the quiz page |
 
 The quiz page (testdrive.retirementum.org/readiness) loads `rm-quiz-1.2.1.js`, then `rm-quiz-data-1.3.9-cp1.4.2.js`, each with its manifest's `integrity` value. A wording or scoring change ships as a new data or engine file, never an edit.

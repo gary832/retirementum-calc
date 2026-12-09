@@ -1,0 +1,17 @@
+{
+  "version": "1.0.6",
+  "status": "production candidate",
+  "change": "Report-first results page (owner decision Dec 9): the results page shows the profile and score, then the report form with a short list of what the report holds; findings, area scores, strengths and the 'What comes next?' card (Meet Dave, Snapshot and Review buttons) appear in the full report after the form is sent. Exit visitors keep the open results. Click tracking: Meta custom events QuizReportFormStarted, QuizReportRequested, QuizVideoPlay, QuizSnapshotClick, QuizReviewClick (names only, same privacy choice as the pixel). New on-page wording (report form lead-in and contents list) is in the page file pending owner sign-off. Engine, settings, copy cp-1.4.2, the GHL payload and the report email are unchanged from 1.0.5. Stylesheet identical to 1.0.5.",
+  "files": {
+    "rm-quiz-page-1.0.6.js": {
+      "integrity": "sha384-1n0GsU41aedNwBnNCvCf4qe9+NyPxVIi3GeH7vINNFKqH7Lv9UtPE40XXVbwrglO",
+      "sha256": "920f7ab07b1189cfd72a32a8a513e571a24f0aa38eb797983aa70a690fdca432",
+      "bytes": 44434
+    },
+    "rm-quiz-page-1.0.6.css": {
+      "integrity": "sha384-ZpQWrrlcGZiyhFzDB7S4vzlEuBtShvRFYW/kR4eRjuR8JoBaS5w40Dn1s0pbrFjx",
+      "sha256": "2f961f470df6a3e8ebb1e0ad575cb2bf3420cd319fbd3620e835319d97b590a2",
+      "bytes": 11318
+    }
+  }
+}

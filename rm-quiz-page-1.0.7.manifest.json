@@ -1,0 +1,17 @@
+{
+  "version": "1.0.7",
+  "status": "production candidate",
+  "change": "Everything in 1.0.6, plus owner decisions of Dec 9: report-form wording ('Your full report is ready. Tell us where to send it.' / 'Based on your answers, it will include:'); for qualified (Snapshot-first) visitors only, 'your next steps' in the report intro jumps to the 'What comes next?' card and, on phones, a 'Next up: Your Retirement Snapshot' button stays at the bottom of the screen (hidden while that card is in view). Adds Meta custom event QuizNextStepsJump and a placement value on QuizSnapshotClick. Engine, settings, copy cp-1.4.2, the GHL payload and the report email are unchanged from 1.0.5.",
+  "files": {
+    "rm-quiz-page-1.0.7.js": {
+      "integrity": "sha384-PVKwykMRA2RNsbguDAv32uGQTJyvJMn0+vS7qEvmhfrpDyfOIk+cfK50zQSqYc7g",
+      "sha256": "77cb6756f7fd3b438e335052654e379507d79a5d06e73701b9b8489760db4b26",
+      "bytes": 46184
+    },
+    "rm-quiz-page-1.0.7.css": {
+      "integrity": "sha384-45ysmoFjVUVuaoCWyXpWMbbkaCbCU+1dx8dc+61jU1bHlBzg2H5dbQGpjfzmyMAL",
+      "sha256": "c2665d13a13248a9505230a4eb3595ba35db22d43d58c54723020eaf43088a9d",
+      "bytes": 12021
+    }
+  }
+}

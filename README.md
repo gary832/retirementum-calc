@@ -30,13 +30,15 @@ The v2 draft funnel loads the same four files in the same order, then `rm-select
 | File | What it is |
 |---|---|
 | `rm-quiz-1.2.1.js` | Readiness Check scoring engine (`window.RMQuiz`), byte-identical to the Gate B baseline (build 17) |
-| `rm-quiz-data-1.3.9-cp1.4.2.js` | The approved settings 1.3.9 and copy cp-1.4.2 texts, unchanged, as strings (`window.RMQuizData`); its manifest records their SHA-256 values, matching build 17 |
+| `rm-quiz-data-1.3.9-cp1.4.3.js` | Settings 1.3.9 (unchanged) and copy cp-1.4.3 as strings (`window.RMQuizData`): wording for collecting contact details before the score is shown, and one text-message checkbox in place of two (owner decisions, Dec 10) |
+| `rm-quiz-data-1.3.9-cp1.4.2.js` | Settings 1.3.9 and copy cp-1.4.2 (Gate B baseline, build 17); loaded by the quiz page until cp-1.4.3 |
 | `brand/` | RetireMentum favicon (the gold peak of the mountain-bars mark): 16, 32, 48, 180 (Apple touch) and 512 px PNGs and a multi-size .ico, for the quiz and the Snapshot |
-| `rm-quiz-page-1.0.7.js`, `.css` | Readiness Check page app: report-first results (profile and score free, full report after the form), click tracking, and for qualified visitors a next-steps jump link and a sticky Snapshot button on phones |
+| `rm-quiz-page-1.0.8.js`, `.css` | Readiness Check page app: contact details are collected before the score is shown (profile, score and full report open once the form is sent; exit visitors keep open results), with one text-message checkbox. Needs copy cp-1.4.3. Stylesheet identical to 1.0.7 |
+| `rm-quiz-page-1.0.7.js`, `.css` | Report-first results (profile and score free, full report after the form), click tracking, next-steps jump link and sticky Snapshot button; live Dec 9–10, replaced by 1.0.8 |
 | `rm-quiz-page-1.0.6.js`, `.css` | Report-first results and click tracking; superseded the same day by 1.0.7 before going live |
 | `rm-quiz-assets/` | Self-hosted Montserrat and Open Sans (SIL Open Font License, @fontsource) and the RetireMentum logo used by the quiz page |
 
-The quiz page (testdrive.retirementum.org/readiness) loads `rm-quiz-1.2.1.js`, then `rm-quiz-data-1.3.9-cp1.4.2.js`, each with its manifest's `integrity` value. A wording or scoring change ships as a new data or engine file, never an edit.
+The quiz page (testdrive.retirementum.org/readiness) loads `rm-quiz-1.2.1.js`, then `rm-quiz-data-1.3.9-cp1.4.3.js`, then `rm-quiz-page-1.0.8.js`, each with its manifest's `integrity` value. A wording or scoring change ships as a new data or engine file, never an edit.
 
 ## Superseded (do not use)
 

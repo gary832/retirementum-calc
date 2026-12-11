@@ -1,0 +1,9 @@
+{
+  "file": "rm-quiz-data-1.3.9-cp1.4.3.js",
+  "version": "settings 1.3.9 + copy cp-1.4.3",
+  "status": "production (owner approved Dec 10, 2026)",
+  "change": "Settings 1.3.9 unchanged (settingsSha256 4ccc2e6af90b366ab80299375aa93bb32fa92613543522f4c5b15f44799da140). Copy cp-1.4.3: wording for collecting contact details before the score is shown (see the copy changelog). copySha256 06625d4281add5b0e4ae949152acbfc6c5424a3a9c62afba217b9f55e0d6489d.",
+  "integrity": "sha384-j43M0mkSIHE/x3fC19Hasg7Flbs2beXwZZG75any7CcqnTOH/qiNB13n8IbJzBtP",
+  "sha256": "58adb86f596bf68fdfc1e668ae384cc6fa9fe0db8da1454e70bb651c2d43b6d4",
+  "usage": "<script src=\"https://gary832.github.io/retirementum-calc/rm-quiz-data-1.3.9-cp1.4.3.js\" integrity=\"sha384-j43M0mkSIHE/x3fC19Hasg7Flbs2beXwZZG75any7CcqnTOH/qiNB13n8IbJzBtP\" crossorigin=\"anonymous\"></script>"
+}

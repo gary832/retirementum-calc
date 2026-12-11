@@ -1,0 +1,17 @@
+{
+  "version": "1.0.8",
+  "status": "production (owner approved Dec 10, 2026)",
+  "change": "Everything in 1.0.7, plus the owner request of Dec 10: contact details are collected before the score is shown. After the last question the visitor sees 'Your Readiness Score is ready' and the form; the profile, score and full report open once the form is sent, and the profile and score now head the report (also when it is opened from the emailed link). Exit visitors (no form) keep the open results. Needs copy cp-1.4.3. The two text-message checkboxes become one (consent version rm-quiz-consent-2026-12-10); checking it records 'yes' in both rmq_consent_sms_service and rmq_consent_sms_marketing, and both text fields carry the new wording. Engine, settings, tracking events, the GHL field names and the report email are unchanged; the stylesheet is identical to 1.0.7.",
+  "files": {
+    "rm-quiz-page-1.0.8.js": {
+      "integrity": "sha384-TGaLxnR+GZBt1eLLSXEIGszDAC9/VwwHz6xT9Cak3zhmNSYjwWJFMC7vdNhJcatL",
+      "sha256": "872b633ec6bd39fc3d2f2523e60911e5ff50dbb9236513653796b832adba9dbe",
+      "bytes": 46529
+    },
+    "rm-quiz-page-1.0.8.css": {
+      "integrity": "sha384-45ysmoFjVUVuaoCWyXpWMbbkaCbCU+1dx8dc+61jU1bHlBzg2H5dbQGpjfzmyMAL",
+      "sha256": "c2665d13a13248a9505230a4eb3595ba35db22d43d58c54723020eaf43088a9d",
+      "bytes": 12021
+    }
+  }
+}
